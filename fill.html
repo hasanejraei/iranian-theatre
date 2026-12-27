@@ -2,7 +2,6 @@
 <html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>پر کردن پلی‌لیست تئاتر ایرانی</title>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>body{font-family:Tahoma,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.9}
 button{font-size:1.1em;padding:10px 28px;border-radius:999px;border:0;background:#b34700;color:#fff;cursor:pointer}
 button:disabled{opacity:.5}#log{white-space:pre-wrap;background:#f6f1ea;border-radius:12px;padding:16px;margin-top:20px;min-height:120px}</style>
@@ -84,10 +83,23 @@ async function run(){
   }
   btn.disabled=false;
 }
+btn.onclick=()=>{
+  const u=new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  u.searchParams.set("client_id",CLIENT_ID);
+  u.searchParams.set("redirect_uri",location.origin+location.pathname);
+  u.searchParams.set("response_type","token");
+  u.searchParams.set("scope","https://www.googleapis.com/auth/youtube.force-ssl");
+  u.searchParams.set("include_granted_scopes","true");
+  location.href=u.toString();
+};
 window.onload=()=>{
-  const client=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,
-    scope:"https://www.googleapis.com/auth/youtube.force-ssl",
-    callback:(resp)=>{if(resp.error){log("اجازه داده نشد: "+resp.error);return;}token=resp.access_token;run();}});
-  btn.onclick=()=>client.requestAccessToken();
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get("access_token")){
+    token=h.get("access_token");
+    history.replaceState(null,"",location.pathname);
+    run();
+  }else if(h.get("error")){
+    log("اجازه داده نشد: "+h.get("error"));
+  }
 };
 </script></body></html>
