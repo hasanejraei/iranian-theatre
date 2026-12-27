@@ -6,81 +6,157 @@
 @font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2) format('woff2');font-weight:400}
 @font-face{font-family:Vazirmatn;src:url(https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2) format('woff2');font-weight:700}
 *{box-sizing:border-box}
-body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;color:#241d12;
-background:linear-gradient(160deg,#ffd166 0%,#ff8fa3 32%,#7bd8b4 68%,#7cc4ff 100%);background-attachment:fixed;min-height:100vh}
+html,body{overflow-x:hidden}
+body{margin:0;font-family:var(--font),Tahoma,sans-serif;color:var(--ink);
+background:var(--bg);background-attachment:fixed;min-height:100vh}
 .wrap{max-width:940px;margin:0 auto;padding:36px 18px 56px}
-h1{font-size:clamp(28px,6vw,42px);margin:0;line-height:1.4;background:linear-gradient(90deg,#c81e3a,#e85d04,#087f5b,#2b50c8);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:#4a3a26;line-height:2;max-width:680px;font-size:16px}
+h1{font-size:clamp(28px,6vw,42px);margin:0;line-height:1.4;background:var(--title-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--sub-ink);line-height:2;max-width:680px;font-size:16px}
 .stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.stat{background:rgba(255,255,255,.85);border-radius:14px;padding:10px 18px;font-weight:700;box-shadow:0 3px 12px rgba(90,60,0,.10)}
+.stat{background:var(--card);border-radius:14px;padding:10px 18px;font-weight:700;box-shadow:var(--shadow)}
 .stat b{font-size:22px}
-.pl{display:inline-block;background:#e50914;color:#fff;text-decoration:none;border-radius:12px;padding:11px 22px;font-weight:700;box-shadow:0 4px 14px rgba(180,0,0,.25)}
-.controls{position:sticky;top:0;z-index:5;background:rgba(255,251,240,.92);backdrop-filter:blur(8px);border-radius:16px;padding:14px;margin:22px 0 6px;box-shadow:0 4px 18px rgba(90,60,0,.12)}
-.search{width:100%;padding:13px 18px;border-radius:14px;border:2px solid #e8d9bd;font-family:inherit;font-size:16px;background:#fff}
+.pl{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:12px;padding:11px 22px;font-weight:700;box-shadow:0 4px 14px rgba(180,0,0,.25)}
+.controls{position:sticky;top:0;z-index:5;background:var(--controls-bg);backdrop-filter:blur(8px);border-radius:16px;padding:14px;margin:22px 0 6px;box-shadow:var(--shadow)}
+.search{width:100%;padding:13px 18px;border-radius:14px;border:2px solid var(--border);font-family:inherit;font-size:16px;background:var(--input-bg);color:var(--ink)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chip{background:#fff;border:2px solid #e8d9bd;border-radius:999px;padding:6px 15px;font-size:13px;cursor:pointer;font-family:inherit}
-.chip.on{background:#e63946;color:#fff;border-color:#e63946;font-weight:700}
-.chip.alt.on{background:#087f5b;border-color:#087f5b}
-.count{color:#5b4a33;font-size:14px;margin:12px 4px 0}
-.rb{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.86);border-radius:16px;padding:14px 16px;margin:12px 0;
-border-inline-start:6px solid var(--c);box-shadow:0 3px 14px rgba(90,60,0,.08);transition:box-shadow .3s,outline .3s}
-.rb.flash{outline:4px solid var(--c);box-shadow:0 0 0 6px rgba(255,255,255,.7),0 10px 30px rgba(0,0,0,.2)}
-.rb img{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none;background:#ddd}
+.chip{background:var(--chip-bg);border:2px solid var(--border);color:var(--ink);border-radius:999px;padding:6px 15px;font-size:13px;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.chip.alt.on{background:var(--accent2);border-color:var(--accent2)}
+.count{color:var(--muted);font-size:14px;margin:12px 4px 0}
+.rb{display:flex;gap:16px;align-items:flex-start;background:var(--card);border-radius:16px;padding:14px 16px;margin:12px 0;
+border-inline-start:6px solid var(--c);box-shadow:var(--shadow);transition:box-shadow .3s,outline .3s}
+.rb.flash{outline:4px solid var(--c);box-shadow:0 0 0 6px var(--flash-ring),0 10px 30px rgba(0,0,0,.2)}
+.rb img{max-width:100%;width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none;background:#ddd}
 .rb-y{font-size:24px;font-weight:800;color:var(--c);min-width:62px;text-align:center;padding-top:6px}
 .rb-main{flex:1;min-width:0}
 .rb-main h3{margin:0;font-size:20px;line-height:1.6}
-.meta{margin:3px 0 8px;color:#6b5d45;font-size:13.5px;line-height:1.9}
+.meta{margin:3px 0 8px;color:var(--muted);font-size:13.5px;line-height:1.9}
 .pill{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:2px 11px;font-size:11.5px;margin-inline-end:5px}
-.pill.soft{background:#efe6d2;color:#6b5d45}
-.pill.star{background:#f5c518;color:#4a3400;font-weight:700}
+.pill.soft{background:var(--soft-pill-bg);color:var(--soft-pill-ink)}
+.pill.star{background:var(--star-bg);color:var(--star-ink);font-weight:700}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .watch{background:var(--c);color:#fff;border-radius:10px;padding:8px 18px;text-decoration:none;font-size:14px;font-weight:700}
-.part{background:#fff;border:2px solid var(--c);color:#333;border-radius:10px;padding:6px 13px;text-decoration:none;font-size:13px}
-.tgl{background:#fff;border:2px solid #e0d2b2;border-radius:10px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit}
-.tgl.on{background:#241d12;color:#ffd166;border-color:#241d12;font-weight:700}
+.part{background:var(--chip-bg);border:2px solid var(--c);color:var(--ink);border-radius:10px;padding:6px 13px;text-decoration:none;font-size:13px}
+.tgl{background:var(--chip-bg);border:2px solid var(--border);color:var(--ink);border-radius:10px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+.tgl.on{background:var(--tgl-on-bg);color:var(--tgl-on-ink);border-color:var(--tgl-on-bg);font-weight:700}
 details.det{margin-top:10px}
-details.det summary{cursor:pointer;color:#7a5a00;font-size:13.5px}
-.det-body{font-size:14px;line-height:2;color:#3d3222;padding-top:8px}
+details.det summary{cursor:pointer;color:var(--label);font-size:13.5px}
+.det-body{font-size:14px;line-height:2;color:var(--body-ink);padding-top:8px}
 .det-body p{margin:4px 0}
-.det-body .lbl{font-weight:700;color:#7a5a00}
-.gaps{background:rgba(255,255,255,.86);border-radius:16px;padding:18px 22px;margin-top:34px;box-shadow:0 3px 14px rgba(90,60,0,.08)}
+.det-body .lbl{font-weight:700;color:var(--label)}
+.gaps{background:var(--card);border-radius:16px;padding:18px 22px;margin-top:34px;box-shadow:var(--shadow)}
 .gaps summary{cursor:pointer;font-size:19px;font-weight:700}
-.gaps ul{line-height:2.1;font-size:14.5px;color:#3d3222;padding-inline-start:20px}
-.empty{text-align:center;color:#5b4a33;padding:40px 0;font-size:16px;display:none}
-footer{text-align:center;color:#4a3a26;font-size:13px;margin-top:30px;line-height:2}
+.gaps ul{line-height:2.1;font-size:14.5px;color:var(--body-ink);padding-inline-start:20px}
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-size:16px;display:none}
+footer{text-align:center;color:var(--sub-ink);font-size:13px;margin-top:30px;line-height:2}
 @media(max-width:640px){.rb img{display:none}.rb-y{min-width:46px;font-size:18px}.rb-main h3{font-size:17px}}
 
-.langbtn{float:inline-end;background:#fff;border:2px solid #e8d9bd;border-radius:999px;padding:6px 16px;cursor:pointer;font-family:inherit;font-weight:700}
-.sec{background:rgba(255,255,255,.86);border-radius:16px;padding:16px 18px;margin:18px 0 6px;box-shadow:0 3px 14px rgba(90,60,0,.08)}
+.langbtn{background:var(--chip-bg);color:var(--ink);border:2px solid var(--border);border-radius:999px;padding:6px 16px;cursor:pointer;font-family:inherit;font-weight:700}
+.sec{background:var(--card);border-radius:16px;padding:16px 18px;margin:18px 0 6px;box-shadow:var(--shadow)}
 .sec h2{margin:0 0 10px;font-size:19px}
-.tl{display:flex;align-items:flex-end;gap:2px;height:74px;overflow-x:auto;padding-bottom:2px}
-.tl button{flex:1 0 9px;border:0;background:transparent;cursor:pointer;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-family:inherit}
-.tl .bar2{width:100%;min-height:3px;border-radius:3px 3px 0 0;background:linear-gradient(180deg,#f4842c,#e63946)}
-.tl button.empty .bar2{background:#e3d5b8}
-.tl button.sel .bar2{background:#087f5b}
-.tl .yl{font-size:9px;color:#8a7a5c;writing-mode:vertical-rl;margin-top:3px;height:26px}
-.tl-note{font-size:13px;color:#5b4a33;margin:8px 0 0}
-.activefilter{display:none;align-items:center;gap:10px;background:#241d12;color:#ffd166;border-radius:12px;padding:9px 14px;margin-top:12px;font-size:14px;flex-wrap:wrap}
-.activefilter button{background:#ffd166;border:0;border-radius:8px;padding:4px 12px;cursor:pointer;font-family:inherit;font-weight:700}
-.person{background:none;border:0;padding:0;font:inherit;color:#8a5a00;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
-.person:hover{color:#c81e3a}
-.rowscroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
-.mini{flex:0 0 180px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(90,60,0,.10);cursor:pointer;border:0;text-align:start;font-family:inherit;padding:0}
+.tl{display:flex;align-items:flex-end;gap:1px;height:74px;padding-bottom:2px;width:100%}
+.tl button{flex:1 1 0;min-width:0;border:0;background:transparent;cursor:pointer;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-family:inherit}
+.tl .bar2{width:100%;min-height:3px;border-radius:3px 3px 0 0;background:var(--tl-bar)}
+.tl button.empty .bar2{background:var(--tl-empty)}
+.tl button.sel .bar2{background:var(--accent2)}
+.tl .yl{font-size:9px;color:var(--muted);writing-mode:vertical-rl;margin-top:3px;height:26px;visibility:hidden}
+.tl button.show5 .yl{visibility:visible}
+@media(max-width:640px){.tl button.show5 .yl{visibility:hidden}.tl button.show10 .yl{visibility:visible}}
+.tl-note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.activefilter{display:none;align-items:center;gap:10px;background:var(--active-bg);color:var(--active-ink);border-radius:12px;padding:9px 14px;margin-top:12px;font-size:14px;flex-wrap:wrap}
+.activefilter button{background:var(--active-ink);color:var(--active-bg);border:0;border-radius:8px;padding:4px 12px;cursor:pointer;font-family:inherit;font-weight:700}
+.person{background:none;border:0;padding:0;font:inherit;color:var(--person);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.person:hover{color:var(--accent)}
+.rowscroll{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding-bottom:4px}
+.mini{min-width:0;background:var(--card-solid);color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;border:0;text-align:start;font-family:inherit;padding:0}
 .mini img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
-.mini div{padding:9px 12px}.mini h3{margin:0;font-size:15px;line-height:1.6}.mini p{margin:2px 0 0;color:#6b5d45;font-size:12px}
-.cont-item{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed #e0d2b2}
+.mini div{padding:9px 12px}.mini h3{margin:0;font-size:15px;line-height:1.6}.mini p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.cont-item{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed var(--border)}
 .cont-item:last-child{border-bottom:0}
 .cont-item img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
 .cont-item .t{font-weight:700}
 .poster{width:100%;max-width:520px;border-radius:12px;display:block;margin:6px 0 10px}
 .partthumbs{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
-.partthumbs a{width:150px;text-decoration:none;color:#3d3222;font-size:12.5px;text-align:center}
+.partthumbs a{width:150px;text-decoration:none;color:var(--body-ink);font-size:12.5px;text-align:center}
 .partthumbs img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;display:block;margin-bottom:4px}
-.share{background:#fff;border:2px solid #e0d2b2;border-radius:10px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit}
-@media(max-width:640px){.mini{flex-basis:150px}.cont-item img{display:none}}
+.share{background:var(--chip-bg);color:var(--ink);border:2px solid var(--border);border-radius:10px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+@media(max-width:640px){.rowscroll{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}.cont-item img{display:none}}
+
+/* ---- themes & fonts (v5) ---- */
+:root{--font:Vazirmatn}
+html[data-theme="colorful"],:root{
+--bg:linear-gradient(160deg,#ffd166 0%,#ff8fa3 32%,#7bd8b4 68%,#7cc4ff 100%);
+--ink:#241d12;--sub-ink:#4a3a26;--muted:#6b5d45;--body-ink:#3d3222;
+--card:rgba(255,255,255,.86);--card-solid:#fff;--controls-bg:rgba(255,251,240,.92);
+--border:#e8d9bd;--chip-bg:#fff;--input-bg:#fff;
+--accent:#e63946;--accent2:#087f5b;--label:#7a5a00;--person:#8a5a00;
+--title-grad:linear-gradient(90deg,#c81e3a,#e85d04,#087f5b,#2b50c8);
+--shadow:0 3px 14px rgba(90,60,0,.10);--flash-ring:rgba(255,255,255,.7);
+--soft-pill-bg:#efe6d2;--soft-pill-ink:#6b5d45;--star-bg:#f5c518;--star-ink:#4a3400;
+--tl-bar:linear-gradient(180deg,#f4842c,#e63946);--tl-empty:#e3d5b8;
+--active-bg:#241d12;--active-ink:#ffd166;--tgl-on-bg:#241d12;--tgl-on-ink:#ffd166}
+html[data-theme="cinema"]{
+--bg:radial-gradient(1200px 600px at 80% -10%,#3a2410,#0b0b10 62%);
+--ink:#f2ead9;--sub-ink:#d8cbb2;--muted:#b3a68d;--body-ink:#e6dcc6;
+--card:rgba(23,23,31,.92);--card-solid:#17171f;--controls-bg:rgba(16,16,22,.94);
+--border:#3a3428;--chip-bg:#1d1d27;--input-bg:#12121a;
+--accent:#e50914;--accent2:#c9930a;--label:#f5c518;--person:#f5c518;
+--title-grad:linear-gradient(90deg,#f5c518,#e50914);
+--shadow:0 6px 22px rgba(0,0,0,.45);--flash-ring:rgba(245,197,24,.35);
+--soft-pill-bg:#2a2a35;--soft-pill-ink:#d8cbb2;--star-bg:#f5c518;--star-ink:#241a00;
+--tl-bar:linear-gradient(180deg,#f5c518,#e50914);--tl-empty:#33302a;
+--active-bg:#f5c518;--active-ink:#1a1400;--tgl-on-bg:#f5c518;--tgl-on-ink:#1a1400}
+html[data-theme="cinema"] .rb{border:1px solid #26262f;border-inline-start:6px solid var(--c)}
+html[data-theme="archive"]{
+--bg:linear-gradient(180deg,#f7f2e7,#efe6d2);
+--ink:#241d12;--sub-ink:#5b4a33;--muted:#6b5d45;--body-ink:#3d3222;
+--card:rgba(255,252,244,.94);--card-solid:#fffdf6;--controls-bg:rgba(247,242,231,.95);
+--border:#ddd2ba;--chip-bg:#fffdf6;--input-bg:#fffdf6;
+--accent:#8a5a00;--accent2:#5f6f3a;--label:#8a5a00;--person:#8a5a00;
+--title-grad:linear-gradient(90deg,#5b3a12,#8a5a00);
+--shadow:0 2px 8px rgba(90,70,30,.10);--flash-ring:rgba(138,90,0,.25);
+--soft-pill-bg:#efe6d2;--soft-pill-ink:#6b5d45;--star-bg:#e9d8a6;--star-ink:#5b3a12;
+--tl-bar:linear-gradient(180deg,#c9a227,#8a5a00);--tl-empty:#e3d5b8;
+--active-bg:#3d2c12;--active-ink:#f2e3bb;--tgl-on-bg:#3d2c12;--tgl-on-ink:#f2e3bb}
+html[data-theme="archive"] .rb{border-inline-start-color:#b08d3c}
+html[data-theme="archive"] .rb-y{color:#9a7b2d}
+html[data-theme="archive"] .pill{background:#8a5a00}
+html[data-theme="archive"] .pill.soft{background:var(--soft-pill-bg)}
+html[data-theme="archive"] .pill.star{background:var(--star-bg)}
+html[data-theme="archive"] .watch{background:#8a5a00}
+html[data-theme="minimal"]{
+--bg:#ffffff;
+--ink:#111111;--sub-ink:#333333;--muted:#666666;--body-ink:#222222;
+--card:#ffffff;--card-solid:#ffffff;--controls-bg:rgba(255,255,255,.95);
+--border:#111111;--chip-bg:#ffffff;--input-bg:#ffffff;
+--accent:#111111;--accent2:#111111;--label:#111111;--person:#111111;
+--title-grad:linear-gradient(90deg,#111,#111);
+--shadow:none;--flash-ring:rgba(0,0,0,.15);
+--soft-pill-bg:#f0f0f0;--soft-pill-ink:#333;--star-bg:#111;--star-ink:#fff;
+--tl-bar:#111;--tl-empty:#e5e5e5;
+--active-bg:#111;--active-ink:#fff;--tgl-on-bg:#111;--tgl-on-ink:#fff}
+html[data-theme="minimal"] .rb{border-top:2px solid #111;border-radius:0;border-inline-start:0;box-shadow:none}
+html[data-theme="minimal"] .sec,html[data-theme="minimal"] .gaps,html[data-theme="minimal"] .stat{border:1.5px solid #111;box-shadow:none}
+html[data-theme="minimal"] .rb-y{color:#ccc}
+html[data-theme="minimal"] .pill{background:#111}
+html[data-theme="minimal"] .pill.soft{background:var(--soft-pill-bg)}
+html[data-theme="minimal"] .pill.star{background:var(--star-bg)}
+html[data-theme="minimal"] .watch{background:#111}
+html[data-theme="minimal"] .part{border-color:#111}
+html[data-theme="minimal"] h1{letter-spacing:-.5px}
+.topcontrols{float:inline-end;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin-bottom:10px}
+.pick{display:inline-flex;align-items:center;gap:6px;background:var(--chip-bg);border:2px solid var(--border);border-radius:999px;padding:3px 6px 3px 12px;font-size:13px;color:var(--muted)}
+[dir="ltr"] .pick{padding:3px 12px 3px 6px}
+.pick select{font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink);background:transparent;border:0;cursor:pointer;max-width:150px}
+.pick select:focus{outline:2px solid var(--accent);border-radius:8px}
+@media(max-width:640px){.topcontrols{float:none;justify-content:flex-start}.pick select{max-width:118px}}
 </style></head><body><div class="wrap">
 <header>
+<div class="topcontrols">
+<label class="pick"><span data-i18n="themeLabel">قالب</span><select id="theme-sel" aria-label="Theme"></select></label>
+<label class="pick"><span data-i18n="fontLabel">فونت</span><select id="font-sel" aria-label="Font"></select></label>
 <button class="langbtn" id="lang-btn">EN</button>
+</div>
 <h1 data-i18n="title">تئاتر ایرانی در یوتیوب</h1>
 <p class="sub" data-i18n="sub"></p>
 <div class="stats"><span class="stat"><b>۳۰۲</b> <span data-i18n="plays">نمایش</span></span><span class="stat"><b>۳۷۵</b> <span data-i18n="videos">ویدیو</span></span><span class="stat"><span data-i18n="from">از</span> <b>۱۳۴۵</b> <span data-i18n="toToday">تا امروز</span></span></div>
@@ -124,8 +200,8 @@ const DATA=[{"title": "عروسکها", "writer": "بهرام بیضایی", "di
 
 const COLORS=['#e63946','#f4842c','#c9930a','#2a9d8f','#4361ee','#7b2d8b','#d6336c','#0f8b6c'];
 const T={
- fa:{title:'تئاتر ایرانی در یوتیوب',sub:'قدیمی و جدید؛ فهرستی از تئاترهای ایرانی که ضبط کاملشان در یوتیوب هست، از پیش از انقلاب تا امروز، به ترتیب زمانی. روی هر نمایش بزنید تا خلاصه و بازیگرانش را ببینید.',plays:'نمایش',videos:'ویدیو',from:'از',toToday:'تا امروز',playlist:'▶ پلی‌لیست کامل در یوتیوب',search:'جست‌وجو در عنوان، نویسنده، کارگردان یا بازیگران…',allPeriods:'همهٔ دوره‌ها',starter:'⭐ شروع خوب',seenF:'✔ دیده‌شده‌ها',favF:'♥ علاقه‌مندی‌ها',random:'🎲 امشب چه ببینم؟',timeline:'خط زمان',tlNote:'روی یک سال بزنید تا نمایش‌های همان سال بیایند؛ روی سال دومی بزنید تا بازه شود. ستون‌های کم‌رنگ سال‌های بی‌نمایش‌اند.',clearYear:'پاک‌کردن سال',yearSel:(a,b)=>a===b?'سال '+fa(a):'از '+fa(a)+' تا '+fa(b),durAll:'همهٔ مدت‌ها',durShort:'زیر یک ساعت',durMid:'یک تا دو ساعت',durLong:'بیش از دو ساعت',personIs:'کارهای:',clear:'پاک‌کردن',startWhere:'از کجا شروع کنم؟',cont:'ادامهٔ تماشا',contPart:(t,p)=>t+' | قسمت '+fa(p),nextPart:'قسمت بعدی',remove:'حذف',watch:'▶ تماشا',part:'قسمت',seen:'✔ دیدم',fav:'♥ علاقه‌مندی',share:'🔗 پیوند این نمایش',copied:'پیوند کپی شد ✔',details:'جزئیات نمایش',writer:'نوشتهٔ',director:'کارگردان:',cast:'بازیگران:',venue:'محل اجرا:',company:'گروه:',year:'سال:',channel:'کانال:',official:'(رسمی)',note:'یادداشت:',source:'منبع',parts:'قسمت',empty:'نمایشی با این جست‌وجو و پالایه پیدا نشد.',gaps:'پیدا نشدها',footer:'فهرست و پلی‌لیست: حسن اجرایی | آخرین وارسی پیوندها: دی ۱۴۰۵',allCount:'هر ۳۰۲ نمایش، به ترتیب زمانی',ofCount:n=>fa(n)+' نمایش از ۳۰۲ نمایش'},
- en:{title:'Iranian Theatre on YouTube',sub:'Old and new: Iranian plays whose full recordings are on YouTube, from before the revolution to today, in chronological order. Open any play to see its synopsis and cast. Titles and names are kept in Persian.',plays:'plays',videos:'videos',from:'from',toToday:'to today',playlist:'▶ Full playlist on YouTube',search:'Search title, writer, director or cast…',allPeriods:'All periods',starter:'⭐ Good starting points',seenF:'✔ Seen',favF:'♥ Favourites',random:'🎲 What shall I watch tonight?',timeline:'Timeline',tlNote:'Click a year to see that year\u2019s plays; click a second year to make a range. Pale bars are years with no plays.',clearYear:'Clear year',yearSel:(a,b)=>a===b?'Year '+a:'From '+a+' to '+b,durAll:'All lengths',durShort:'Under 1 hour',durMid:'1 to 2 hours',durLong:'Over 2 hours',personIs:'Works by:',clear:'Clear',startWhere:'Where do I start?',cont:'Continue watching',contPart:(t,p)=>t+' | Part '+p,nextPart:'Next part',remove:'Remove',watch:'▶ Watch',part:'Part',seen:'✔ Seen',fav:'♥ Favourite',share:'🔗 Link to this play',copied:'Link copied ✔',details:'Play details',writer:'By',director:'Director:',cast:'Cast:',venue:'Venue:',company:'Company:',year:'Year:',channel:'Channel:',official:'(official)',note:'Note:',source:'Source',parts:'parts',empty:'No play matches this search and filters.',gaps:'Not found',footer:'List and playlist: Hasan Ejraei | Links last checked: Dey 1405',allCount:'All 302 plays, in chronological order',ofCount:n=>n+' of 302 plays'}
+ fa:{title:'تئاتر ایرانی در یوتیوب',sub:'قدیمی و جدید؛ فهرستی از تئاترهای ایرانی که ضبط کاملشان در یوتیوب هست، از پیش از انقلاب تا امروز، به ترتیب زمانی. روی هر نمایش بزنید تا خلاصه و بازیگرانش را ببینید.',plays:'نمایش',videos:'ویدیو',from:'از',toToday:'تا امروز',playlist:'▶ پلی‌لیست کامل در یوتیوب',search:'جست‌وجو در عنوان، نویسنده، کارگردان یا بازیگران…',allPeriods:'همهٔ دوره‌ها',starter:'⭐ شروع خوب',seenF:'✔ دیده‌شده‌ها',favF:'♥ علاقه‌مندی‌ها',random:'🎲 امشب چه ببینم؟',timeline:'خط زمان',tlNote:'روی یک سال بزنید تا نمایش‌های همان سال بیایند؛ روی سال دومی بزنید تا بازه شود. ستون‌های کم‌رنگ سال‌های بی‌نمایش‌اند.',clearYear:'پاک‌کردن سال',yearSel:(a,b)=>a===b?'سال '+fa(a):'از '+fa(a)+' تا '+fa(b),durAll:'همهٔ مدت‌ها',durShort:'زیر یک ساعت',durMid:'یک تا دو ساعت',durLong:'بیش از دو ساعت',personIs:'کارهای:',clear:'پاک‌کردن',startWhere:'از کجا شروع کنم؟',cont:'ادامهٔ تماشا',contPart:(t,p)=>t+' | قسمت '+fa(p),nextPart:'قسمت بعدی',remove:'حذف',watch:'▶ تماشا',part:'قسمت',seen:'✔ دیدم',fav:'♥ علاقه‌مندی',share:'🔗 پیوند این نمایش',copied:'پیوند کپی شد ✔',details:'جزئیات نمایش',writer:'نوشتهٔ',director:'کارگردان:',cast:'بازیگران:',venue:'محل اجرا:',company:'گروه:',year:'سال:',channel:'کانال:',official:'(رسمی)',note:'یادداشت:',source:'منبع',parts:'قسمت',empty:'نمایشی با این جست‌وجو و پالایه پیدا نشد.',gaps:'پیدا نشدها',footer:'فهرست و پلی‌لیست: حسن اجرایی | آخرین وارسی پیوندها: دی ۱۴۰۵',themeLabel:'قالب',fontLabel:'فونت',themes:{colorful:'رنگارنگ',cinema:'سینمایی تیره',archive:'آرشیوی روشن',minimal:'مینیمال سفید'},fonts:{vazirmatn:'وزیرمتن',sahel:'ساحل',shabnam:'شبنم',lalezar:'لاله‌زار'},allCount:'هر ۳۰۲ نمایش، به ترتیب زمانی',ofCount:n=>fa(n)+' نمایش از ۳۰۲ نمایش'},
+ en:{title:'Iranian Theatre on YouTube',sub:'Old and new: Iranian plays whose full recordings are on YouTube, from before the revolution to today, in chronological order. Open any play to see its synopsis and cast. Titles and names are kept in Persian.',plays:'plays',videos:'videos',from:'from',toToday:'to today',playlist:'▶ Full playlist on YouTube',search:'Search title, writer, director or cast…',allPeriods:'All periods',starter:'⭐ Good starting points',seenF:'✔ Seen',favF:'♥ Favourites',random:'🎲 What shall I watch tonight?',timeline:'Timeline',tlNote:'Click a year to see that year\u2019s plays; click a second year to make a range. Pale bars are years with no plays.',clearYear:'Clear year',yearSel:(a,b)=>a===b?'Year '+a:'From '+a+' to '+b,durAll:'All lengths',durShort:'Under 1 hour',durMid:'1 to 2 hours',durLong:'Over 2 hours',personIs:'Works by:',clear:'Clear',startWhere:'Where do I start?',cont:'Continue watching',contPart:(t,p)=>t+' | Part '+p,nextPart:'Next part',remove:'Remove',watch:'▶ Watch',part:'Part',seen:'✔ Seen',fav:'♥ Favourite',share:'🔗 Link to this play',copied:'Link copied ✔',details:'Play details',writer:'By',director:'Director:',cast:'Cast:',venue:'Venue:',company:'Company:',year:'Year:',channel:'Channel:',official:'(official)',note:'Note:',source:'Source',parts:'parts',empty:'No play matches this search and filters.',gaps:'Not found',footer:'List and playlist: Hasan Ejraei | Links last checked: Dey 1405',themeLabel:'Theme',fontLabel:'Font',themes:{colorful:'Colourful',cinema:'Dark cinema',archive:'Light archive',minimal:'White minimal'},fonts:{vazirmatn:'Vazirmatn',sahel:'Sahel',shabnam:'Shabnam',lalezar:'Lalezar'},allCount:'All 302 plays, in chronological order',ofCount:n=>n+' of 302 plays'}
 };
 let lang=localStorage.getItem('theatre-lang')||'fa';
 const fa=n=>lang==='fa'?String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]):String(n);
@@ -205,6 +281,8 @@ function renderTimeline(){
     const b=document.createElement('button');
     b.dataset.year=y; b.title=fa(y)+' | '+fa(counts[y]||0);
     if(!counts[y])b.className='empty';
+    if(y%5===0||y===min||y===max)b.classList.add('show5');
+    if(y%10===0||y===min||y===max)b.classList.add('show10');
     if(yearRange&&y>=yearRange[0]&&y<=yearRange[1])b.classList.add('sel');
     b.innerHTML=`<span class="bar2" style="height:${counts[y]?Math.max(12,counts[y]/peak*100):4}%"></span><span class="yl">${fa(y)}</span>`;
     tl.appendChild(b);
@@ -257,6 +335,39 @@ function apply(){
   const cp=document.getElementById('clear-person');
   if(cp)cp.addEventListener('click',()=>{person=null;apply();});
 }
+
+/* ---- themes & fonts (v5) ---- */
+const THEMES=['colorful','cinema','archive','minimal'];
+const FONTS={vazirmatn:{family:'Vazirmatn',css:null},
+ sahel:{family:'Sahel',css:'https://cdn.jsdelivr.net/gh/rastikerdar/sahel-font@v3.4.0/dist/font-face.css'},
+ shabnam:{family:'Shabnam',css:'https://cdn.jsdelivr.net/gh/rastikerdar/shabnam-font@v5.0.1/dist/font-face.css'},
+ lalezar:{family:'Lalezar',css:'https://cdn.jsdelivr.net/npm/@fontsource/lalezar@5.0.0/index.css'}};
+let theme=localStorage.getItem('theatre-theme')||'colorful';
+if(!THEMES.includes(theme))theme='colorful';
+let font=localStorage.getItem('theatre-font')||'vazirmatn';
+if(!FONTS[font])font='vazirmatn';
+const loadedFonts=new Set();
+function loadFont(key){
+  const f=FONTS[key]; if(!f||!f.css||loadedFonts.has(key))return;
+  loadedFonts.add(key);
+  const l=document.createElement('link'); l.rel='stylesheet'; l.href=f.css; l.dataset.fontCss=key;
+  document.head.appendChild(l);
+}
+function applyThemeFont(){
+  document.documentElement.dataset.theme=theme;
+  loadFont(font);
+  document.documentElement.style.setProperty('--font',FONTS[font].family);
+  const ts=document.getElementById('theme-sel'), fs=document.getElementById('font-sel'), t=T[lang];
+  ts.innerHTML=THEMES.map(k=>`<option value="${k}"${k===theme?' selected':''}>${t.themes[k]}</option>`).join('');
+  fs.innerHTML=Object.keys(FONTS).map(k=>`<option value="${k}"${k===font?' selected':''}>${t.fonts[k]}</option>`).join('');
+  ts.setAttribute('aria-label',t.themeLabel); fs.setAttribute('aria-label',t.fontLabel);
+}
+document.getElementById('theme-sel').addEventListener('change',e=>{
+  theme=e.target.value; localStorage.setItem('theatre-theme',theme); applyThemeFont();
+});
+document.getElementById('font-sel').addEventListener('change',e=>{
+  font=e.target.value; localStorage.setItem('theatre-font',font); applyThemeFont();
+});
 function applyLang(){
   const t=T[lang];
   document.documentElement.lang=lang; document.documentElement.dir=lang==='fa'?'rtl':'ltr';
@@ -264,6 +375,7 @@ function applyLang(){
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t[el.dataset.i18n]});
   document.getElementById('q').placeholder=t.search;
   document.getElementById('lang-btn').textContent=lang==='fa'?'EN':'FA';
+  applyThemeFont();
   renderCards(); renderStarter(); renderTimeline(); renderContinue(); apply();
 }
 document.getElementById('lang-btn').addEventListener('click',()=>{
