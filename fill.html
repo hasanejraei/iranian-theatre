@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پر کردن پلی‌لیست تئاتر ایرانی</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>body{font-family:Tahoma,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.9}
+button{font-size:1.1em;padding:10px 28px;border-radius:999px;border:0;background:#b34700;color:#fff;cursor:pointer}
+button:disabled{opacity:.5}#log{white-space:pre-wrap;background:#f6f1ea;border-radius:12px;padding:16px;margin-top:20px;min-height:120px}</style>
+</head><body>
+<h1>پر کردن پلی‌لیست «تئاتر ایرانی در یوتیوب | قدیمی و جدید»</h1>
+<p>با زدن دکمه، گوگل اجازه می‌خواهد و بعد ویدیوهای کم‌شده به ترتیب به پلی‌لیست خودت اضافه می‌شوند. سهمیهٔ روزانه اجازه می‌دهد امروز تا حدود ویدیوی ۲۱۷ برسیم؛ بقیه فردا با همین دکمه ادامه پیدا می‌کند. هیچ ویدیویی دوبار اضافه نمی‌شود.</p>
+<button id="go">شروع / ادامه</button>
+<div id="log">آماده است.</div>
+<script>
+const CLIENT_ID="167632019058-7dq1ubl1tqub5f4j86o03cnbcdlril92.apps.googleusercontent.com";
+const PLAYLIST="PLA0OxbALRyuo";
+const TARGETS=["gBwyBO5RI3A", "UUWsYsmsekQ", "DMZHlU5bapI", "JZBVXNkVzb0", "-MazRTHMB3k", "6Kud65qq9Bo", "vcv_DDSrI-o", "6D87uFfd8pI", "JSww5y0mZoM", "pKZwEwIx_W8", "s6Db_gmm2Mk", "_jckmGFNB_Q", "O6E1MMkSKOk", "wiI9U_MTbEg", "M-YmyBsH4Lw", "5J5NNuatHgk", "XaVzR1bhDKo", "BU1xzaaZNCg", "hGggANLfR1Y", "zslJOI3sxCM", "lZ2Qs5jmRc0", "mWUX3yiyY-Y", "l_wqI8FrCf4", "NbBgnA_Y5Ek", "qBv9SBGpYsQ", "O4XyqUZzwW0", "ySzkWoNOhWs", "vN5dkJlRJX0", "cfKhOzJ-hns", "WZYDHVmSAWI", "AqOrRPRUn9A", "aijhQTIkfIk", "3thUSH53Lyc", "nm3yFpJothA", "Vj6oxqmi50k", "YKgKbTDsRvY", "gqJ5XAfmoZg", "YC2Q3IO6PgE", "WvwvHd6ntBI", "fQL_-WOctNE", "ADa0GpnEpcE", "9BcuKK5aF24", "LsKaM0O7b74", "8LkS8f03t28", "CmXKem2niok", "QCJdT8xL6XE", "ozvz3rHfuCQ", "ymXXKRoAh78", "OhMFXzJAfIk", "Jb9rlJPDRik", "gFvClt_amLE", "BswyHZi7Jy0", "6xgrD62I55g", "gqIf1_SAqBE", "-7ZHykNLieU", "Ep2DwpMXxVI", "8oRQPU0MHbY", "Z8yw1CJUMrg", "_00Z9lLwCfU", "_cCi3ypt7cM", "b3Xl_wn7Wes", "bivLSqgbkfo", "u0kCUFBXp3U", "-YRh0xAZpxI", "FyW7c2jUVY0", "lPbrtqBDxao", "jAwM_t8My5w", "aV5G0e9i3Jk", "eV5Lg_3-x3c", "90tWdqeA1Js", "UcxR3gZQu70", "9PTz57dWVmY", "vJrMuX5ZmhQ", "HvQ39cCmXtk", "opLEguUawjQ", "qxgQRJpAUDg", "hLCXfhyDlTE", "AXXG1n8Gw_g", "Z5z2KIbyVX0", "3r_V6riEUwM", "xFCsS1amixk", "LLvFPtao_nU", "qhoAtU3yjLg", "cGMzMfl-k40", "wwBaevZ3p6Y", "DqekzAT5zgY", "bW5ETvve9FE", "PEuImTguO3A", "-ib0k-yqWAc", "NA8PLTs0udE", "MFo6obOcw54", "VTcZ-Lxvm7U", "yGr1bTJ4Qd4", "Mk_wr5DR8O4", "IfrYaEkHKZs", "6pbHm3LBUtY", "vBkANZSQWwU", "NeNi1Yfi0NM", "jsjaNxQsfV4", "sHda70nG7CM", "UigwUUqN2IQ", "FBACwfysAC8", "g2RdFryDJiA", "3i8uAJYw7FE", "NzsnoeofgVg", "6lfDDiRocbQ", "9d5oqHNFgec", "E6Yv3PfGdeg", "ATvbRJ5MTWI", "gdcmx2isG-g", "ZRsPnBOiTsQ", "Qkv0oIn_bhM", "_PUcQ9ubiOs", "IxbDRmgWoLk", "f7tfyaCvVvE", "0US9Ll2eWMo", "wjqje3uZwvw", "pbw7wy_qv_I", "1wvOX7KThPg", "n3l3KMqjI7E", "XQf-2yZ2gzU", "icWWj42mxZA", "bTmaM2SbCOA", "KLyUg5aEEpc", "3Lc0l7ikieU", "TUf7FBJwAPE", "2FNhT94pNjg", "AzEOj9-4iwA", "jiei5CRZ5UQ", "Q2Cm_qHIwJE", "mKkPR3Rod-o", "xyMUeRfEf18", "C10n0Jm9ifs", "Bvx8Iy-pjAE", "e54av_GyANE", "R-LAL83tx-Q", "_uWiEouxXi0", "Q8XIBr2SPO0", "KI3i7KISVDE", "zsI_9JOwqOw", "E-Lbtp1w9tI", "EvhCepsIJVQ", "ifcdzb0ZUbk", "XOG4bhEap3M", "0oayK2EyxKw", "N2uO0v3OXmw", "exUYFFwV_OA", "44LUuOCe3zw", "pcPbNyg4KkI", "3CC4l1YDzw0", "Wj34c_1dJR8", "WisLhjsniwg", "qH8Bzp0a2GA", "UkDCqrCKwKw", "aY-_PrhTJOg", "FBmHPlMaW58", "iTuHYKgCt1w", "B3kwaoy-tow", "DAE4ujq7qn0", "W4aiPT3Xtjw", "oZEEFgpXNhM", "Qy9XnKL9bvc", "-sOInllm7mU", "Z9cRB4peaxc", "VBw8I-kA1BU", "It_mTvSUXo4", "HXELUFwy5aw", "6JBvwBhGngI", "Eg0GH1Kpeig", "MnTyLmpV4VA", "cfwYqCYQ8d8", "2gOb9IEWXyc", "QDJwWZygdSk", "3lSicd9Ywro", "9tKHQtQw0eE", "5G-LjIc-7lU", "cjRWPuvjEdQ", "gOtwbuaYitE", "GUvUlZzrPBU", "TFZ2cFuzqxM", "K2ztexsLVbM", "SLIv8H5hx90", "KP3S5YnuCMA", "SKhOcRkt1Oo", "bEfdfy-o0Vo", "6Y3_UiDtVog", "0F0vOD2cAH8", "-MckC3dS5IE", "mLjOsap7h6Y", "scr7u2FmEHU", "PVxwoH9_io0", "6wgspAybmic", "FhJwghDOQLo", "e1Qpd5gCuYQ", "3-LZIpdzx7g", "0pVh5p0L_KA", "Dwul94RQ7d0", "1qCSvyRUh3s", "2Q5W77U7GMc", "DeQz7eDzT7k", "2kAzCDwGVto", "LhRglsEtjLs", "ACCL5KlfErw", "Wr4K9HwwJd8", "UCK2VP2iWX4", "UC9IN_h0rCo", "F7MmZIhgwp8", "XDhPLOp9AOw", "bbtbX1ZRGT0", "ecmKIWUfHv0", "AqIq-VkQeA0", "-k7TALwfYaU", "KhRzrm_g-6I", "PeoHB_sZlp4", "g0qZu2BUO40", "PabaZjHq1Vc", "_2hA187mF6s", "hHMtB95kDMI", "_gC0my6W9F0", "8UL3-DB6SF8", "zhVmuRjcwUo", "25PrwZ6EjeI", "71rohQ2sXBg", "V4SGunNrMk0", "if_1lpHI1WU", "y6vZkl731tg", "wQEHgc2ixGQ", "IwceB7G7-es", "0aq4uvrlQgQ", "DCCFGaEqd0E", "bsZaKq_hMI0", "yefPFFsd28c", "JDpzu2dxPSk", "1zOSrznCnhI", "_5kc1Tp1rxw", "gS0L-tjH3BA", "-aG_QJMoE2Q", "dBSruPeghZo", "PPsc_uiqEzY", "I12bhOnyZdA", "mK_z3E6Uo04", "ajNVnLpqqyI", "Of9f_LhJfb4", "ZIak56b9wm0", "5aQqMqfpG4s", "LujlhC1YGjI", "HhT0XtEU21E", "tBwJryRIIDQ", "6lmHB7HchUc", "pBTDX7J0UnY", "QKGXbBHfPgk", "2TLJBem0E4g", "WsUmAKE6vUs", "86rabjs_nHQ", "MVpcaggIIgo", "HP1veHShyug", "geVy5iPJevI", "uvb-Kg5Q1Cc", "9fesilp-Iw8", "a4Yem71wxRE", "-kv5VgAEDBs", "NN-LAMPMEHo", "8suFVoD9cA4", "MCnfq5Bo55k", "EEwhLDLKoqI", "q1pBTgBKyN0", "2_1WAJoAetY", "NuozdPBzmrY", "7fXQqAr84ak", "lNLEv0AcwIQ", "BjqMLUntKeM", "VJtmjntp8O4", "-Fgrmamul0s", "y7bDnMj_m7U", "RE_7v-pqnu0", "7OiP_o6bOTo", "LVCdj1BKZ7Q", "stJI8ufITyc", "ZdVgeCiMHAI", "0QdK5aeOJTk", "JplnG4Dl620", "2i7R7-qG4g4", "SqIFJZspIDA", "gq9ww_Uou-4", "xm0nHiJUJlY", "sqrazig5tqE", "qAWEe0w8XEo", "5WKgyPY9a9o", "RWyTFIxvwb8", "YAG4e3ojSpQ", "gIoFWyX_FTQ", "_Tk4W8_q0HQ", "5BtjHPUXUO0", "mSoonDsQIgo", "6MpOxGsE6Wg", "JtSCO0sWgJQ", "7XcRitp-VWQ", "00kWk6sWpUQ", "v3bKHKPkfRU", "FtzDSgt1gOE", "MLHTRUv2FCU", "JVMTqqrSCWg", "pxYyxNjaOT4", "alqCHYljaqc", "DRoo283G6O4", "HxfmUzPbnps", "OnL7vDV1i4g", "hc_78KA0r_0", "VeUMKwoFP7c", "ApD88_Xm2Tc", "NX-zzDlLNYI", "nh2pd4WuOIc", "cgQaEqFnXrQ", "Hh96kUuXMJ4", "wIDzEPGA-PE", "907qDJgnq38", "sfpb36QRVQc", "edXuCBGyKts", "stsmfAKDdEU", "MdjxUh6pKpc", "Bt9yuJsCSyQ", "2YccKgHISkc", "y1coMWGtfVo", "OimuXs0FTd4", "sOqURFjRm4o", "pPqhS8QNxqA", "OYkCoIaOHaM", "_dMCjoXxMLg", "rEfgJjc6Vvc", "Cn15p8p1cSg", "mvjoHDf0p5I", "DyafmtKA93w", "yOSEgtJoze8", "-q7pzZoztFE", "QQMmPvJdeBA", "s_9sn3T9QMM", "8cKwjkvbw-w", "bMXjg2UFs1I", "JHFcTRT6o1Y", "8oIQYP7_xOg", "iegd1NGBlqM", "iCtquLRCRfM", "lD184CVNhqE", "-vP_QRxtEac", "t6u34OMyoJg", "wI-FhXJLCOA", "9mSs4788xyI", "1pYKiKIS5Gk", "GoT8K7L73pg", "pw9zr7NbkNU", "pibgIZqD2rE", "uvPaHTsdqi8", "sgb3hzM7MYo", "hpiJ4hKmQKo", "V2bPGl6X4Z8", "jThavv4mr4c", "av43_T6hITM", "7Vx62EPDVLw", "5WeCrDJ_LNk", "1a7zY7lU4UU", "hegQjh0-xcc", "GZ90_vUukgc", "oo3qHwSVnBc", "WLkOkFNHm4s", "K1aZmkrvu3c", "HtAtGnoSGGI", "fH4cDDm1beg", "U9TQ7qM2rBM", "gQF-VKPLjB4", "tTlyoKUBPvY", "9YDVuc5F6kE", "ms66Nf7EASo", "cUFEFvF95Ew", "kudeaC8gSOs", "jSWcM5cdoxo"];
+const MAX_WRITES=195;
+const logEl=document.getElementById('log'), btn=document.getElementById('go');
+function log(s){logEl.textContent+="\n"+s;}
+let token=null;
+async function api(method,path,body){
+  const r=await fetch("https://www.googleapis.com/youtube/v3/"+path,{method,
+    headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},
+    body:body?JSON.stringify(body):undefined});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok){const msg=JSON.stringify(data);throw new Error(r.status+" "+msg.slice(0,300));}
+  return data;
+}
+async function existing(){
+  const items=[];let page="";
+  while(true){
+    const q="playlistItems?part=snippet&maxResults=50&playlistId="+PLAYLIST+(page?"&pageToken="+page:"");
+    const d=await api("GET",q);
+    for(const it of d.items||[])items.push({item:it.id,vid:it.snippet.resourceId.videoId});
+    page=d.nextPageToken||"";if(!page)return items;
+  }
+}
+function plan(ex){
+  const pos=new Map(TARGETS.map((v,i)=>[v,i]));
+  const seq=ex.filter(e=>pos.has(e.vid)).map(e=>[pos.get(e.vid),e.vid]);
+  const tails=[],prev=new Map();
+  seq.forEach(([p,v],idx)=>{
+    let lo=0,hi=tails.length;
+    while(lo<hi){const mid=(lo+hi)>>1;if(tails[mid][0]<p)lo=mid+1;else hi=mid;}
+    prev.set(idx,lo?tallsPrev(tails,lo):null);
+    function tallsPrev(t,l){return t[l-1][1];}
+    if(lo===tails.length)tails.push([p,idx]);else tails[lo]=[p,idx];
+  });
+  const keep=new Set();let cur=tails.length?tails[tails.length-1][1]:null;
+  while(cur!==null&&cur!==undefined){keep.add(seq[cur][1]);cur=prev.get(cur);}
+  const moves=seq.filter(([,v])=>!keep.has(v)).map(([p,v])=>({vid:v,position:p}));
+  const present=new Set(ex.map(e=>e.vid));
+  const inserts=TARGETS.map((v,i)=>({vid:v,position:i})).filter(t=>!present.has(t.vid));
+  const m=moves.slice(0,MAX_WRITES);
+  return {moves:m,inserts:inserts.slice(0,Math.max(0,MAX_WRITES-m.length)),missing:inserts.length};
+}
+async function run(){
+  btn.disabled=true;logEl.textContent="در حال خواندن پلی‌لیست…";
+  try{
+    const ex=await existing();
+    log("الان "+ex.length+" ویدیو در پلی‌لیست است.");
+    const {moves,inserts,missing}=plan(ex);
+    log("کم‌شده: "+missing+" ویدیو؛ امروز "+inserts.length+" تا اضافه می‌شود"+(moves.length?" و "+moves.length+" جابه‌جایی انجام می‌شود":"")+".");
+    const itemOf=new Map(ex.map(e=>[e.vid,e.item]));
+    let done=0;
+    for(const mv of moves){
+      await api("PUT","playlistItems?part=snippet",{id:itemOf.get(mv.vid),
+        snippet:{playlistId:PLAYLIST,position:mv.position,resourceId:{kind:"youtube#video",videoId:mv.vid}}});
+      done++;log("جابه‌جا شد به جای "+(mv.position+1));
+    }
+    for(const ins of inserts){
+      await api("POST","playlistItems?part=snippet",
+        {snippet:{playlistId:PLAYLIST,position:ins.position,resourceId:{kind:"youtube#video",videoId:ins.vid}}});
+      done++;
+      if(done%25===0||done===moves.length+inserts.length)log("تا اینجا "+done+" کار انجام شد؛ آخرین جای اضافه‌شده: "+(ins.position+1));
+    }
+    const after=await existing();
+    log("تمام شد. شمار پلی‌لیست حالا "+after.length+" ویدیوست از ۳۷۵.");
+    if(after.length<375)log("باقی‌مانده فردا، بعد از تازه‌شدن سهمیه (حدود ۱۱:۳۰ تهران)، با همین دکمه اضافه می‌شود.");
+  }catch(e){
+    log("خطا: "+e.message);
+    if(String(e.message).includes("quota"))log("سهمیهٔ امروز تمام شده؛ فردا ادامه بده.");
+  }
+  btn.disabled=false;
+}
+window.onload=()=>{
+  const client=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,
+    scope:"https://www.googleapis.com/auth/youtube.force-ssl",
+    callback:(resp)=>{if(resp.error){log("اجازه داده نشد: "+resp.error);return;}token=resp.access_token;run();}});
+  btn.onclick=()=>client.requestAccessToken();
+};
+</script></body></html>
